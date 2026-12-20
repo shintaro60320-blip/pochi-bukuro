@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名前入りポチ袋メーカー｜無料・家のプリンタでA4に印刷（和柄）</title>
+<meta name="description" content="お年玉を渡す子の名前を打つだけで、名前入りのポチ袋を A4 に2枚ずつ印刷できる無料の道具。青海波・梅・市松・七宝の静かな和柄×4色。登録不要・文字は端末の中だけで処理。">
+<meta property="og:title" content="名前入りポチ袋メーカー（無料・A4印刷）">
+<meta property="og:description" content="名前を打つだけで、人数分の名前入りポチ袋を家のプリンタで。静かな和柄。">
+<meta property="og:image" content="https://shintaro60320-blip.github.io/pochi-bukuro/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2622;--bg:#f6f1e7;--line:#d9cfbd;--acc:#a52a2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Shippori Mincho",serif;line-height:1.75}
+header{padding:28px 18px 10px;text-align:center}
+h1{font-size:clamp(24px,5vw,34px);margin:0;letter-spacing:.08em}
+.lead{margin:6px 0 0;font-size:15px}
+main{max-width:1040px;margin:0 auto;padding:10px 16px 60px;display:grid;grid-template-columns:340px 1fr;gap:22px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.panel{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:18px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+textarea,input,select{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{height:130px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.hint{font-size:13px;color:#6b6258;margin:4px 0 0}
+.print{margin-top:18px;width:100%;font:inherit;font-weight:700;font-size:18px;padding:12px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+#pv{display:flex;flex-direction:column;gap:14px;align-items:center}
+#pv svg{width:100%;max-width:520px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.how{max-width:1040px;margin:0 auto;padding:0 16px 50px;font-size:15px}
+.how h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}
+footer{text-align:center;font-size:13px;color:#6b6258;padding:0 16px 40px}
+footer a{color:inherit}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff}
+  header,.panel,.how,footer{display:none!important}
+  main{display:block;padding:0;max-width:none}
+  #pv{gap:0;display:block}
+  #pv svg{width:210mm;height:297mm;max-width:none;box-shadow:none;page-break-after:always;display:block}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>名前入りポチ袋メーカー</h1>
+  <p class="lead">お年玉を渡す子の名前を打つだけ。人数分の名前入りポチ袋を、家のプリンタで A4 に2枚ずつ。</p>
+</header>
+<main>
+  <section class="panel">
+    <label for="names">渡す人の名前（1行に1人）</label>
+    <textarea id="names">はると
+ひなた
+さくら</textarea>
+    <p class="hint">名前は6文字くらいまでがきれいに入ります。</p>
+    <label>名前のあと</label>
+    <div class="seg" id="suf"></div>
+    <label>上の言葉</label>
+    <div class="seg" id="lab"></div>
+    <label for="from">差出人（小さく入ります・空でも可）</label>
+    <input id="from" value="じいじ・ばあばより" maxlength="14">
+    <label>柄</label>
+    <div class="seg" id="pat"></div>
+    <label>色</label>
+    <div class="seg" id="col"></div>
+    <button class="print" id="go">印刷する（A4・縦）</button>
+    <p class="hint">印刷の設定で「余白なし」または「倍率100%（実際のサイズ）」にしてください。スマホは共有→プリント、または PDF に保存してコンビニのプリントへ。</p>
+  </section>
+  <section id="pv" aria-label="印刷の見本"></section>
+</main>
+<section class="how">
+  <h2>作り方（5分）</h2>
+  <p>1. 実線を切る　2. 点線を谷に折る（印刷面が外）　3. 下のふたを先に内側へ折り、のりしろ2か所にのりを付けて、後ろの面を重ねて貼る　4. お札を三つ折りにして入れ、上のふたを差し込む。<br>できあがりは約 6.4×9.6cm（一般的なポチ袋と同じくらい）。厚めの紙（上質紙・はがき用紙）だと手触りが良くなります。</p>
+  <h2>こんな時に</h2>
+  <p>・孫や甥・姪が多くて、名前を一人ずつ手書きするのが大変な時。<br>・字に自信がないけど、子どもの名前はきちんと入れたい時。<br>・キャラクター物でなく、大人が渡して恥ずかしくない落ち着いたポチ袋がほしい時。</p>
+  <h2>決まり</h2>
+  <p>入力した名前はこの端末の中だけで使い、どこにも送りません。印刷したポチ袋は自由に使ってください（販売・配布用の量産は不可）。</p>
+</section>
+<footer>作：アプリエ ｜ <a href="https://shintaro60320-blip.github.io/">ほかの無料ツール</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
